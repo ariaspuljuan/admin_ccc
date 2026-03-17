@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Indicadores Caucho</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f0f4f0;
+    padding: 30px 20px;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+    background: #2d7a2d;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+  }
+
+  h1 { font-size: 22px; color: #1a1a1a; }
+  .subtitle { font-size: 13px; color: #666; margin-top: 2px; }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2d7a2d;
+    display: inline-block;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  input {
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #111;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  input:focus { border-color: #2d7a2d; }
+
+  .hint {
+    font-size: 11px;
+    color: #999;
+    margin-top: 2px;
+  }
+
+  .btn-save {
+    background: #2d7a2d;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+
+  .btn-save:hover { background: #1e5c1e; }
+
+  .toast {
+    display: none;
+    background: #e6f4ea;
+    border: 1px solid #a8d5a8;
+    color: #1e7e34;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .toast.show { display: block; }
+
+  .code-block {
+    background: #1e1e2e;
+    border-radius: 10px;
+    padding: 20px;
+    color: #cdd6f4;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .key { color: #89b4fa; }
+  .val { color: #a6e3a1; }
+  .num { color: #fab387; }
+  .str { color: #a6e3a1; }
+  .comment { color: #6c7086; }
+
+  .copy-btn {
+    background: #444;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    float: right;
+  }
+
+  .copy-btn:hover { background: #666; }
+
+  .info-box {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    color: #5d4037;
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+
+  .info-box strong { color: #e65100; }
+
+  @media (max-width: 500px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="logo">🌿</div>
+    <div>
+      <h1>Panel de Indicadores</h1>
+      <div class="subtitle">Actualiza los precios del caucho manualmente</div>
+    </div>
+  </div>
+
+  <!-- TSR20 -->
+  <div class="card">
+    <div class="card-title"><span></span> TSR20 (kg)</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Precio COP/kg</label>
+        <input type="number" id="tsr-valor" placeholder="5420">
+        <div class="hint">Ej: 5420</div>
+      </div>
+      <div class="form-group">
+        <label>% Cambio</label>
+        <input type="number" id="tsr-cambio" placeholder="2.5" step="0.1">
+        <div class="hint">Negativo si bajó</div>
+      </div>
+      <div class="form-group">
+        <label>Fecha</label>
+        <input type="text" id="tsr-fecha" placeholder="25 Feb 2026">
+      </div>
+    </div>
+  </div>
+
+  <!-- LTX -->
+  <div class="card">
+    <div class="card-title"><span></span> LTX Centrifugado (kg)</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Precio COP/kg</label>
+        <input type="number" id="ltx-valor" placeholder="3800">
+      </div>
+      <div class="form-group">
+        <label>% Cambio</label>
+        <input type="number" id="ltx-cambio" placeholder="-0.8" step="0.1">
+        <div class="hint">Negativo si bajó</div>
+      </div>
+      <div class="form-group">
+        <label>Fecha</label>
+        <input type="text" id="ltx-fecha" placeholder="25 Feb 2026">
+      </div>
+    </div>
+  </div>
+
+  <!-- Referencia general -->
+  <div class="card">
+    <div class="card-title"><span></span> Caucho Natural (referencia/índice)</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Valor</label>
+        <input type="number" id="caucho-valor" placeholder="118.5" step="0.1">
+      </div>
+      <div class="form-group">
+        <label>% Cambio</label>
+        <input type="number" id="caucho-cambio" placeholder="3.2" step="0.1">
+      </div>
+      <div class="form-group">
+        <label>Unidad</label>
+        <input type="text" id="caucho-unidad" placeholder="pts">
+        <div class="hint">pts, USD/ton, etc.</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-save" onclick="generarCodigo()">✅ Generar código actualizado</button>
+
+  <div class="toast" id="toast">✅ ¡Código generado! Cópialo y pégalo en tu archivo HTML.</div>
+
+  <!-- Output -->
+  <div class="card" id="output-card" style="margin-top:20px; display:none;">
+    <div class="card-title"><span></span> Código generado — cópialo en tu HTML</div>
+    <button class="copy-btn" onclick="copiar()">📋 Copiar</button>
+    <div id="code-output" class="code-block"></div>
+
+    <div class="info-box" style="margin-top:16px; clear:both;">
+      <strong>¿Cómo usarlo?</strong><br>
+      1. Abre el archivo <strong>indicadores-caucho.html</strong><br>
+      2. Busca la sección <code>const DATOS_MANUALES = {</code><br>
+      3. Reemplaza ese bloque con el código generado arriba<br>
+      4. Guarda y sube el archivo a WordPress (vía FTP o el editor de temas)
+    </div>
+  </div>
+
+  <!-- Info API TRM -->
+  <div class="card">
+    <div class="card-title"><span></span> TRM — Se actualiza automático 🤖</div>
+    <p style="font-size:13px; color:#555; line-height:1.6;">
+      La TRM se obtiene en tiempo real desde la API oficial de 
+      <strong>datos.gov.co</strong> (Banco de la República). No necesitas actualizarla manualmente.<br><br>
+      Se recarga cada <strong>30 minutos</strong> automáticamente.
+    </p>
+  </div>
+
+</div>
+
+<script>
+function generarCodigo() {
+  const tsrVal = document.getElementById('tsr-valor').value || '5420';
+  const tsrCambio = document.getElementById('tsr-cambio').value || '0';
+  const tsrFecha = document.getElementById('tsr-fecha').value || hoy();
+
+  const ltxVal = document.getElementById('ltx-valor').value || '3800';
+  const ltxCambio = document.getElementById('ltx-cambio').value || '0';
+  const ltxFecha = document.getElementById('ltx-fecha').value || hoy();
+
+  const cauchoVal = document.getElementById('caucho-valor').value || '118.5';
+  const cauchoCambio = document.getElementById('caucho-cambio').value || '0';
+  const cauchoUnidad = document.getElementById('caucho-unidad').value || 'pts';
+
+  const code = `const DATOS_MANUALES = {
+  tsr20: {
+    valor: ${tsrVal},
+    cambio: ${tsrCambio},
+    unidad: "COP/kg",
+    fecha: "${tsrFecha}"
+  },
+  ltx: {
+    valor: ${ltxVal},
+    cambio: ${ltxCambio},
+    unidad: "COP/kg",
+    fecha: "${ltxFecha}"
+  },
+  caucho: {
+    valor: ${cauchoVal},
+    cambio: ${cauchoCambio},
+    unidad: "${cauchoUnidad}",
+    fecha: "${hoy()}"
+  }
+};`;
+
+  // Mostrar con syntax highlighting básico
+  const highlighted = code
+    .replace(/(\/\/.*)/g, '<span class="comment">$1</span>')
+    .replace(/(".*?")/g, '<span class="str">$1</span>')
+    .replace(/\b(\d+\.?\d*)\b/g, '<span class="num">$1</span>')
+    .replace(/\b(const|valor|cambio|unidad|fecha|tsr20|ltx|caucho)\b/g, '<span class="key">$1</span>');
+
+  document.getElementById('code-output').innerHTML = highlighted;
+  document.getElementById('output-card').style.display = 'block';
+
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+
+  document.getElementById('output-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copiar() {
+  const text = document.getElementById('code-output').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✅ Copiado!';
+    setTimeout(() => btn.textContent = '📋 Copiar', 2000);
+  });
+}
+
+function hoy() {
+  return new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+</script>
+
+</body>
+</html>
